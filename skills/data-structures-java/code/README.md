@@ -1,0 +1,46 @@
+# Code for the data-structures-java skill
+
+Every class here is real, compiles on Java 17 or newer with zero warnings under `-Xlint:all`, and is covered by tests.
+Tests sit in the same package as the code they test (`src/test/java/dsa/linear/LinearTests.java` tests `dsa.linear`, and so
+on), so they can call the package-private `checkInvariants()` methods. `dsa.tests.AllTests` runs all of them.
+
+## Layout
+
+| Package | What is inside |
+|---|---|
+| `dsa.adt` | Abstract data types as interfaces: `Stack`, `Queue`, `SymbolTable`, `OrderedSymbolTable` |
+| `dsa.linear` | Dynamic array, linked lists, skip list, stack, queue, ring-buffer deque, classic array patterns |
+| `dsa.hash` | Separate-chaining and linear-probing hash maps, LRU cache, Bloom filter |
+| `dsa.tree` | Binary tree traversals, BST, AVL, left-leaning Red-Black, B-Tree, Trie, Segment tree, Fenwick tree |
+| `dsa.heap` | Binary heap / priority queue |
+| `dsa.graph` | Weighted graph, BFS/DFS/Dijkstra/topological sort/Kruskal/Prim, Union-Find |
+| `dsa.algo` | Eight sorting algorithms, binary search variants, a small sort benchmark |
+| `dsa.patterns.*` | The 23 GoF patterns, each tied to a data-structure example |
+| `dsa.security` | 122 weaknesses as `vulnerable…` / `fixed…` method pairs, grouped in 13 files |
+
+## Build and run the tests (no Maven, no internet needed)
+
+From this `code/` folder:
+
+```
+javac -d out --release 17 $(find src -name "*.java")
+java -cp out dsa.tests.AllTests
+```
+
+On Windows PowerShell:
+
+```
+javac -d out --release 17 (Get-ChildItem -Recurse -Filter *.java src).FullName
+java -cp out dsa.tests.AllTests
+```
+
+Run the sorting benchmark:
+
+```
+java -cp out dsa.algo.SortBenchmark
+```
+
+## Security examples
+
+The `vulnerable…` methods in `dsa.security` exist only to show the mistake next to its fix.
+They are never called by production code. Do not copy them anywhere.
