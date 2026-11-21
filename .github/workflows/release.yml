@@ -1,9 +1,17 @@
 name: release
 
-# Pushing a tag such as v1.0.1 builds the skill zip and publishes a GitHub release with it attached.
+# Builds the skill zip and publishes a GitHub release with it attached.
+# Run it from the Actions tab ("release" > "Run workflow", enter a version such as v1.0.0),
+# or push a tag such as v1.0.1.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag to create, for example v1.0.0"
+        required: true
+        default: "v1.0.0"
 
 permissions:
   contents: write
@@ -29,7 +37,9 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version || github.ref_name }}
         run: |
-          gh release create "$GITHUB_REF_NAME" data-structures-java.zip \
-            --title "$GITHUB_REF_NAME" \
+          gh release create "$VERSION" data-structures-java.zip \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION" \
             --notes "Download data-structures-java.zip to upload the skill in the Claude app. See the README for npx and Claude Code plugin installs."
