@@ -1,0 +1,35 @@
+name: release
+
+# Pushing a tag such as v1.0.1 builds the skill zip and publishes a GitHub release with it attached.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Test before releasing
+        working-directory: skills/data-structures-java/code
+        run: |
+          javac -Xlint:all -Werror -d out --release 17 $(find src -name "*.java")
+          java -cp out dsa.tests.AllTests
+          rm -rf out
+      - name: Build the skill zip
+        working-directory: skills
+        run: zip -qr ../data-structures-java.zip data-structures-java
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" data-structures-java.zip \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Download data-structures-java.zip to upload the skill in the Claude app. See the README for npx and Claude Code plugin installs."
