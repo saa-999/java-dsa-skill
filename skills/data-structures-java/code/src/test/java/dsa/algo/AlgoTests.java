@@ -17,6 +17,7 @@ public final class AlgoTests {
         mergeSortIsStable();
         countingSortGuardsRange();
         searching();
+        DynamicProgrammingTests.run();
     }
 
     private static void sortsAgainstArraysSort() {

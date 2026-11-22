@@ -14,7 +14,7 @@ on), so they can call the package-private `checkInvariants()` methods. `dsa.test
 | `dsa.tree` | Binary tree traversals, BST, AVL, left-leaning Red-Black, B-Tree, Trie, Segment tree, Fenwick tree |
 | `dsa.heap` | Binary heap / priority queue |
 | `dsa.graph` | Weighted graph, BFS/DFS/Dijkstra/topological sort/Kruskal/Prim, Union-Find |
-| `dsa.algo` | Eight sorting algorithms, binary search variants, a small sort benchmark |
+| `dsa.algo` | Eight sorting algorithms, binary search variants, a small sort benchmark, dynamic programming (knapsack, coins, LCS, edit distance, LIS, matrix chain, Kadane) |
 | `dsa.patterns.*` | The 23 GoF patterns, each tied to a data-structure example |
 | `dsa.security` | 122 weaknesses as `vulnerable…` / `fixed…` method pairs, grouped in 13 files |
 

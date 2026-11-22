@@ -53,6 +53,7 @@ All paths below are relative to this skill's folder.
 | Picking the right structure for a problem | `references/structures/choosing-a-structure.md` | — |
 | Sorting algorithms, stability, comparing sorts | `references/algorithms/sorting.md` | `dsa/algo/Sorts.java`, `SortBenchmark.java` |
 | Binary search and its variants | `references/algorithms/searching.md` | `dsa/algo/Searching.java` |
+| Dynamic programming: the four steps, memo vs table, knapsack, coins, LCS, edit distance, LIS, matrix chain | `references/algorithms/dynamic-programming.md` | `dsa/algo/DynamicProgramming.java` |
 | OOP principles, SOLID, coupling and cohesion | `references/design/oop-and-solid.md` | — |
 | Packages, interface vs implementation, generics, iterators, exceptions, test layout | `references/design/project-structure.md` | `dsa/adt/*` |
 | Designing one class: contracts, invariants, equals/hashCode, immutability | `references/design/class-design.md` | — |

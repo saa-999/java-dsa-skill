@@ -5,7 +5,7 @@ claims with the math, write Java that follows one consistent design, check that 
 weaknesses, and review code with a fixed severity scale.
 
 The skill has three parts. `SKILL.md` is a short map that tells the model which file to open for a question. The
-`references/` folder holds 46 explanation files. The `code/` folder is a separate Java 17 project with real
+`references/` folder holds 45 explanation files. The `code/` folder is a separate Java 17 project with real
 implementations and tests, so the model reads working code instead of writing it from memory.
 
 ## What it covers
@@ -14,14 +14,15 @@ implementations and tests, so the model reads working code instead of writing it
 |---|---|
 | Foundations | Big O, Ω and Θ; best, average and worst case; amortized analysis; sums, recurrences and the Master Theorem; how Java lays out objects in memory |
 | Data structures | Dynamic arrays, linked lists, skip lists, stacks, queues and ring buffers, hash tables, LRU caches, Bloom filters, BST, AVL and red-black trees, B-trees, heaps, tries, segment and Fenwick trees, graphs, union-find |
-| Algorithms | Eight sorting algorithms with a small benchmark, binary search and its variants |
+| Algorithms | Eight sorting algorithms with a small benchmark, binary search and its variants, dynamic programming (knapsack, coin change, LCS, edit distance, longest increasing subsequence, matrix chain) |
 | Design | OOP and SOLID, package layout, class contracts and invariants, the 23 GoF patterns with one Java example each |
 | Security | 122 weaknesses, each with its CWE and SEI CERT rule where one exists, and a pair of Java methods: one vulnerable, one fixed |
 | Review | A critique style with severity levels and checklists for data-structure, Java, concurrency and security reviews |
 
-The Java code compiles on Java 17 and later with no warnings under `-Xlint:all`. About 263,000 test checks run in a few
+The Java code compiles on Java 17 and later with no warnings under `-Xlint:all`. About 270,000 test checks run in a few
 seconds, and the randomized tests compare each structure against its JDK counterpart (`ArrayList`, `HashMap`,
-`TreeMap`, `PriorityQueue` and others).
+`TreeMap`, `PriorityQueue` and others). Dynamic programming answers, which have no JDK counterpart, are compared
+against brute-force search on small random inputs.
 
 ## Install
 
