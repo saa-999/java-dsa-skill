@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="java-dsa-skill logo: a binary tree with one search path highlighted" width="180">
+</p>
+
 # java-dsa-skill
 
 A Claude skill for data structures in Java. It teaches Claude to choose a structure with its costs stated, back Big O
@@ -23,6 +27,15 @@ The Java code compiles on Java 17 and later with no warnings under `-Xlint:all`.
 seconds, and the randomized tests compare each structure against its JDK counterpart (`ArrayList`, `HashMap`,
 `TreeMap`, `PriorityQueue` and others). Dynamic programming answers, which have no JDK counterpart, are compared
 against brute-force search on small random inputs.
+
+## On Agensi
+
+The skill is also listed on the Agensi marketplace:
+[Data Structures, Algorithms & Design Patterns (Java)](https://agensi.io/skills/data-structures-algorithms-design-patterns-java).
+
+<p align="center">
+  <img src="assets/agensi-listing.png" alt="The skill's listing page on Agensi" width="720">
+</p>
 
 ## Install
 
