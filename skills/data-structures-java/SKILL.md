@@ -1,6 +1,6 @@
 ---
 name: data-structures-java
-description: Saud's data structures and clean-code skill for Java. Use when explaining, choosing, writing or reviewing data structures, algorithms, Big O and their math, Java class and project design, the 23 GoF design patterns, secure coding (122 known weaknesses with vulnerable and fixed code), or when critiquing code.
+description: Saud's data structures and clean-code skill for Java. Use when explaining, choosing, designing, writing or reviewing data structures, algorithms, Big O and their math, Java class and project design, design approaches and design documents, the 23 GoF design patterns, worked examples and design case studies, secure coding (122 known weaknesses with vulnerable and fixed code), or when critiquing code.
 ---
 
 # Data Structures in Java — map of the skill
@@ -12,9 +12,13 @@ All paths below are relative to this skill's folder.
 
 ## Always-on rules
 
-1. **Choose before you code.** Before writing any data structure or algorithm, state which structure you chose,
-   why, and its time and space cost (best / average / worst). If two choices are close, say what tips the balance.
-   Use `references/structures/choosing-a-structure.md` when the choice is not obvious.
+1. **Design before you code. No code is written before its design.** For every request that ends in code, first
+   follow `references/design/design-before-code.md`: understand the problem (operations, frequencies, sizes,
+   constraints), write the contract, cost **at least two candidate designs** in a table, pick one and say why
+   (name the dominant operation), write the invariants, and pass the design review gate (§3 of that file).
+   Then show the design to the user before the code, in the short form of §5 of that file. For a tiny function the
+   design is a few lines; it is never skipped, only shortened. Generate candidates with
+   `references/design/design-approaches.md` and `references/structures/choosing-a-structure.md`.
 2. **Show the math when it matters.** Any Big O claim beyond the obvious gets a one-line justification
    (a recurrence, a sum, or an amortized argument). Tools are in `references/foundations/math-toolkit.md`.
 3. **Write code the way this skill's code is written.** Java 17+, generics, interfaces for the abstract data type,
@@ -22,9 +26,14 @@ All paths below are relative to this skill's folder.
    Full conventions: `references/design/project-structure.md` and `references/design/class-design.md`.
 4. **Security is part of correctness.** Every piece of code that touches input, sizes, indexes, files, threads,
    hashing or serialization is checked against `references/security/index.md`.
-5. **Critique your own code before you hand it over**, using `references/critique/critique-style.md`.
+5. **Teach with examples.** Every explanation includes at least one concrete example: a worked trace, a short
+   snippet from `references/examples/worked-examples.md`, or a case study from
+   `references/examples/design-case-studies.md`. Prefer real code from `code/` over code written from memory.
+6. **Cite sources.** Name the source of a bound, rule or definition in a short form ("CLRS ch. 17", "Pugh 1990",
+   "CERT OBJ05-J"). The full list of 176 sources is `references/sources.md`. Never invent page numbers or quotes.
+7. **Critique your own code before you hand it over**, using `references/critique/critique-style.md`.
    When asked to review someone's code, use the same file and `references/critique/review-checklists.md`.
-6. **Explaining to Saud:** answer in the language he writes in. When he writes Arabic, explain in plain, clear
+8. **Explaining to Saud:** answer in the language he writes in. When he writes Arabic, explain in plain, clear
    Arabic with the full reasoning behind each idea (he needs the "why" to accept and learn a concept),
    avoid jargon-heavy wording, and keep code identifiers and code comments in English.
    For diagrams use real drawing tools, never ASCII art. For written exam answers in English, keep sentences short and simple.
@@ -54,6 +63,11 @@ All paths below are relative to this skill's folder.
 | Sorting algorithms, stability, comparing sorts | `references/algorithms/sorting.md` | `dsa/algo/Sorts.java`, `SortBenchmark.java` |
 | Binary search and its variants | `references/algorithms/searching.md` | `dsa/algo/Searching.java` |
 | Dynamic programming: the four steps, memo vs table, knapsack, coins, LCS, edit distance, LIS, matrix chain | `references/algorithms/dynamic-programming.md` | `dsa/algo/DynamicProgramming.java` |
+| **The required design phase**: problem analysis, contract, candidate table, decision record, design review gate, design document template | `references/design/design-before-code.md` | — |
+| **Design approaches** (21): brute force first, paradigms, stepwise refinement, spec first, contracts, invariants, composing and augmenting structures, information hiding, TDD, property-based tests, immutability, type-driven, state machines, generics, data-oriented, functional core, concurrency, CRC, hexagonal | `references/design/design-approaches.md` | — |
+| **Design case studies** (8, requirements → candidates → decision → tested code): leaderboard, rate limiter, autocomplete, versioned store, interval set, LFU cache, running median, timer queue | `references/examples/design-case-studies.md` | `dsa/casestudies/*` |
+| **Worked examples** (36 short problems, designed then coded) for arrays, hashing, stacks, queues, lists, trees, heaps, graphs, DP | `references/examples/worked-examples.md` | — |
+| Full list of sources (books, papers, specs, courses) | `references/sources.md` | — |
 | OOP principles, SOLID, coupling and cohesion | `references/design/oop-and-solid.md` | — |
 | Packages, interface vs implementation, generics, iterators, exceptions, test layout | `references/design/project-structure.md` | `dsa/adt/*` |
 | Designing one class: contracts, invariants, equals/hashCode, immutability | `references/design/class-design.md` | — |
@@ -85,14 +99,30 @@ Use this order, and skip parts the question does not need:
 
 ## How to write new code with this skill
 
-1. Write the contract first: interface, preconditions, postconditions, invariants, complexity of every public method.
-2. Implement inside-out: core private helpers, then public methods, then the iterator.
-3. Validate every argument at the public boundary. Fail fast with a clear exception.
-4. Add a private `checkInvariants()` (or `isValid()`) for any structure with non-trivial invariants, and call it from tests.
-5. Test: empty, one element, two elements, duplicates, boundaries, large random input compared against a JDK reference.
-6. Run the self-critique.
+**Phase 1: design (no code yet)** — `references/design/design-before-code.md`
+
+1. Understand the problem: inputs, outputs, sizes, operations and how often each runs, constraints, two worked examples.
+2. Write the contract: interface, preconditions, postconditions, complexity of every public method.
+3. Generate at least two candidates (`references/design/design-approaches.md`) and cost them in a table.
+4. Decide, and write a short decision record: why this one, and when to revisit.
+5. Detail it: representation invariant, abstraction function, algorithm sketch with loop invariants, proof of each
+   bound, error behaviour, security review, test plan with a brute-force oracle.
+6. Pass the 20-question design review gate. If any answer is "no", go back.
+
+**Phase 2: code**
+
+7. Implement inside-out: interface, `checkInvariants()`, private helpers, public methods, iterator.
+8. Validate every argument at the public boundary. Fail fast with a clear exception.
+9. Test: empty, one element, two elements, duplicates, boundaries, large random input compared against a JDK
+   reference or the brute-force oracle, with `checkInvariants()` after each batch.
+10. Run the self-critique, and check the code still matches the design (update the design if it changed).
+
+**How the answer looks:** design first (assumed requirements, candidate table, decision, invariants), then the code,
+then the self-critique. `references/examples/design-case-studies.md` shows eight complete examples of this shape.
 
 ## Sources this skill is built on
+
+Full list with what each is used for: `references/sources.md` (176 books, papers, specifications and courses). The main ones:
 
 CLRS *Introduction to Algorithms* (4th ed.), Sedgewick & Wayne *Algorithms* (4th ed., Java), Goodrich, Tamassia & Goldwasser
 *Data Structures and Algorithms in Java* (6th ed.), Knuth *TAOCP*, Bloch *Effective Java* (3rd ed.), the Java SE API docs and OpenJDK source,
