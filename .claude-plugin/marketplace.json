@@ -7,7 +7,7 @@
     {
       "name": "java-dsa-skill",
       "source": ".",
-      "description": "Data structures in Java: Big O and its math, tested implementations, class and project design, the 23 GoF patterns, 122 security weaknesses with vulnerable and fixed code, and a code-review style.",
+      "description": "Data structures in Java, designed before they are coded: a required design phase, 21 design approaches, 8 tested design case studies and 36 worked examples, Big O and its math, tested implementations, the 23 GoF patterns, 122 security weaknesses with vulnerable and fixed code, a code-review style, and 176 cited sources.",
       "category": "development"
     }
   ]

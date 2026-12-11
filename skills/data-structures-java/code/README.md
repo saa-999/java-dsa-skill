@@ -15,6 +15,7 @@ on), so they can call the package-private `checkInvariants()` methods. `dsa.test
 | `dsa.heap` | Binary heap / priority queue |
 | `dsa.graph` | Weighted graph, BFS/DFS/Dijkstra/topological sort/Kruskal/Prim, Union-Find |
 | `dsa.algo` | Eight sorting algorithms, binary search variants, a small sort benchmark, dynamic programming (knapsack, coins, LCS, edit distance, LIS, matrix chain, Kadane) |
+| `dsa.casestudies` | Eight design case studies, each designed before coding (see `references/examples/design-case-studies.md`): leaderboard (order-statistic treap), sliding-window and token-bucket rate limiters, autocomplete trie with cached top-k, versioned key-value store, interval set, LFU cache, running median, timer queue with lazy cancellation |
 | `dsa.patterns.*` | The 23 GoF patterns, each tied to a data-structure example |
 | `dsa.security` | 122 weaknesses as `vulnerable…` / `fixed…` method pairs, grouped in 13 files |
 

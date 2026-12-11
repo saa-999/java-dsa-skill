@@ -26,6 +26,7 @@ public final class AllTests {
         run("graph", dsa.graph.GraphTests::run);
         run("algorithms", dsa.algo.AlgoTests::run);
         run("patterns", dsa.patterns.PatternTests::run);
+        run("case studies", dsa.casestudies.CaseStudyTests::run);
         run("security", dsa.security.SecurityTests::run);
 
         System.out.println();
