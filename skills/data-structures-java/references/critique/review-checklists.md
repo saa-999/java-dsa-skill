@@ -62,10 +62,6 @@ Use with `critique-style.md`. Each item points to the file that explains it. Tic
 - [ ] Inheritance only for true "is-a" with designed-for-extension parents; otherwise composition; classes `final` by default
 - [ ] Patterns justified by a real variation; participants named in domain terms; known pattern risks checked
 - [ ] No god classes, no speculative generality, no duplicated logic
-- [ ] A design exists and the code matches it: dominant operations named, at least two candidates costed, decision
-      written down, invariants stated (`../design/design-before-code.md`; full 20-question gate in §3)
-- [ ] When reviewing someone else's code with no design: reconstruct the design (what operations, what structure,
-      what invariant) and ask whether a cheaper or simpler candidate was missed (`../design/design-approaches.md`)
 
 ## 8. Tests — `../design/class-design.md` §8
 - [ ] Edge cases from §1, invalid input (`assertThrows`)
